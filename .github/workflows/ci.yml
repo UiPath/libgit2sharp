@@ -42,13 +42,13 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        # Native runners, one per OS. macos-14 is Apple Silicon, so it exercises the osx-arm64
+        # Native runners, one per OS. macos-15 is Apple Silicon, so it exercises the osx-arm64
         # native; windows-latest -> win-x64, ubuntu-latest -> linux-x64. The win-arm64/linux-arm64
         # and osx-x64 natives ship in the package but are not runtime-tested here (would need arm
         # Windows/Linux runners and a scarce Intel mac). The old dockerized multi-distro matrix was
         # dropped: it pinned .NET 6/7 SDK images and included alpine/musl, which our glibc-linked
         # linux natives can't run anyway.
-        os: [ windows-latest, uipath-ubuntu-latest, macos-14 ]
+        os: [ windows-latest, uipath-ubuntu-latest, macos-15 ]
         # Mirror NetCoreVersion in Directory.Build.props (net6.0). A workflow matrix can't read an
         # MSBuild property, so keep the two in sync by hand when bumping the target framework.
         tfm: [ net6.0 ]
