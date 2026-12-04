@@ -84,7 +84,7 @@ namespace LibGit2Sharp.Tests
             }
         }
 
-        static readonly string[] BuiltInExtensions = ["preciousobjects", "worktreeconfig"];
+        static readonly string[] BuiltInExtensions = ["preciousobjects", "relativeworktrees", "worktreeconfig"];
 
         [Fact]
         public void SetExtensions()
