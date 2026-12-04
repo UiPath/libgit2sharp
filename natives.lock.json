@@ -1,8 +1,8 @@
 {
   "$comment": "Pins the prebuilt LibGit2Sharp native payload (all RIDs) produced by the UiPath/libgit2sharp.nativebinaries 'build' workflow. fetch.natives.ps1 downloads this archive and fails hard unless its SHA256 matches. To bump: run that workflow with publish=true, then copy the new tag/url/sha256 (printed by the workflow and in the release's .sha256 sidecar) here.",
   "repo": "UiPath/libgit2sharp.nativebinaries",
-  "tag": "natives-1.9.1-v13",
-  "filename": "natives-1.9.1-v13.zip",
-  "url": "https://github.com/UiPath/libgit2sharp.nativebinaries/releases/download/natives-1.9.1-v13/natives-1.9.1-v13.zip",
-  "sha256": "f0128687d8356ef178dde6b9a5b7273ab4f8245354f9915d727205214e45718f"
+  "tag": "natives-1.9.7-v1",
+  "filename": "natives-1.9.7-v1.zip",
+  "url": "https://github.com/UiPath/libgit2sharp.nativebinaries/releases/download/natives-1.9.7-v1/natives-1.9.7-v1.zip",
+  "sha256": "5490583ef0eaea33ea58fe4f6664b21102116253d7db3c29803d2278df2aa2fa"
 }
