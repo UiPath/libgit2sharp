@@ -4,7 +4,9 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Runtime.InteropServices;
 using System.Threading;
+using Microsoft.Win32.SafeHandles;
 
 namespace LibGit2Sharp.Tests.TestHelpers
 {
@@ -100,5 +102,20 @@ namespace LibGit2Sharp.Tests.TestHelpers
                 }
             }
         }
+
+        // Same kind of handle Explorer or a shell keeps on its current directory: files inside can still be
+        // deleted, but RemoveDirectory on the directory itself fails with a sharing violation.
+        public static SafeFileHandle OpenWithoutDeleteSharing(string directory)
+        {
+            const uint GENERIC_READ = 0x80000000;
+            const uint FILE_SHARE_READ_WRITE = 0x00000003;
+            const uint OPEN_EXISTING = 3;
+            const uint FILE_FLAG_BACKUP_SEMANTICS = 0x02000000;
+
+            return CreateFileW(directory, GENERIC_READ, FILE_SHARE_READ_WRITE, IntPtr.Zero, OPEN_EXISTING, FILE_FLAG_BACKUP_SEMANTICS, IntPtr.Zero);
+        }
+
+        [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+        private static extern SafeFileHandle CreateFileW(string fileName, uint desiredAccess, uint shareMode, IntPtr securityAttributes, uint creationDisposition, uint flagsAndAttributes, IntPtr templateFile);
     }
 }

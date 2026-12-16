@@ -3,7 +3,8 @@
 ## UiPath fork - unreleased
 
 ### Changes
-- Every checkout, including the ones performed by rebase, reset, merge and stash, passes `GIT_CHECKOUT_SKIP_LOCKED_DIRECTORIES`. A directory that another process holds open is left behind empty instead of failing the operation with `could not rmdir`, which matches command-line git.
+- Every checkout, including the ones performed by rebase, reset, merge, stash apply and stash pop, passes `GIT_CHECKOUT_SKIP_LOCKED_DIRECTORIES`. A directory that another process holds open is left behind empty instead of failing the operation with `could not rmdir`, which matches command-line git.
+- Stashing (`repo.Stashes.Add`) no longer fails with `could not rmdir` when another process holds open a directory that the stash removes files from. `git_stash_save` takes no checkout options, so this fix is in the native library (natives-1.9.7-v2, UiPath/libgit2#24).
 
 ## v0.27.2 - ([diff](https://github.com/libgit2/libgit2sharp/compare/0.27.1..0.27.2))
 

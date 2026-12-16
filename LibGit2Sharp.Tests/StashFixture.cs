@@ -1,6 +1,7 @@
 ﻿using System;
 using System.IO;
 using System.Linq;
+using Microsoft.Win32.SafeHandles;
 using LibGit2Sharp.Tests.TestHelpers;
 using Xunit;
 using Xunit.Extensions;
@@ -201,6 +202,44 @@ namespace LibGit2Sharp.Tests
                 var blob = repo.Lookup<Blob>("stash^3:ignored_file.txt");
                 Assert.NotNull(blob);
                 Assert.NotNull(stash.Untracked[ignoredFilename]);
+            }
+        }
+
+        [SkippableTheory]
+        [InlineData(StashModifiers.Default)]
+        [InlineData(StashModifiers.IncludeUntracked)]
+        public void CanStashANewFileWhenItsDirectoryIsHeldOpenByAnotherProcess(StashModifiers options)
+        {
+            InconclusiveIf(() => Constants.IsRunningOnUnix, "Only Windows refuses to remove a directory that another process holds open");
+
+            string repoPath = InitNewRepository();
+
+            using (var repo = new Repository(repoPath))
+            {
+                string directory = Path.Combine(repo.Info.WorkingDirectory, "project");
+                string trackedPath = Touch(directory, "tracked.txt", "I'm tracked\n");
+                Commands.Stage(repo, trackedPath);
+                repo.Commit("add", Constants.Signature, Constants.Signature);
+
+                bool includeUntracked = options.HasFlag(StashModifiers.IncludeUntracked);
+                string newPath = Touch(directory, "new.txt", "I'm new\n");
+                if (!includeUntracked)
+                {
+                    Commands.Stage(repo, newPath);
+                }
+
+                Stash stash;
+                using (SafeFileHandle handle = DirectoryHelper.OpenWithoutDeleteSharing(directory))
+                {
+                    Assert.False(handle.IsInvalid);
+                    stash = repo.Stashes.Add(Constants.Signature, "new file", options);
+                }
+
+                Assert.NotNull(stash);
+                Assert.NotNull((includeUntracked ? stash.Untracked : stash.Index)["project/new.txt"]);
+                Assert.False(File.Exists(newPath));
+                Assert.True(File.Exists(trackedPath));
+                Assert.False(repo.RetrieveStatus().IsDirty);
             }
         }
 
