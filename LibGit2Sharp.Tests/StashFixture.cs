@@ -205,7 +205,7 @@ namespace LibGit2Sharp.Tests
             }
         }
 
-        [Theory]
+        [SkippableTheory]
         [InlineData(StashModifiers.Default)]
         [InlineData(StashModifiers.IncludeUntracked)]
         public void CanStashANewFileWhenItsDirectoryIsHeldOpenByAnotherProcess(StashModifiers options)
